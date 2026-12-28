@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: #0c1214;
+  --surface-container-low: #111a1e;
+  --surface-container: #152024;
+  --surface-container-high: #1c2a30;
+  --on-surface: #edf3f5;
+  --on-surface-variant: #94a8b0;
+  --outline: #38515c;
+  --outline-variant: #213138;
+  --primary: #63c7d6;
+  --on-primary: #081214;
+  --primary-container: #163840;
+  --on-primary-container: #c7f0f7;
+  --secondary: #5d7882;
+  --tertiary: #87d69b;
+  --error: #f27474;
+  --on-error: #1a0606;
+  --data-1: #63c7d6;
+  --data-2: #87d69b;
+  --data-3: #e8b954;
+  --data-4: #f08c70;
+  --data-context: #415861;
+  --font-headline: 'Instrument Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-label: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --body-size: 14px;
+  --rounded: 0.5rem;
+  --rounded-lg: 0.75rem;
+  --rounded-xl: 1.25rem;
+  --rounded-full: 9999px;
+  --hairline: 1px solid var(--outline-variant);
+  --hairline-strong: 1px solid var(--outline);
+  --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+  --heading-tracking: -0.025em;
+  --label-tracking: 0.06em;
+  --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+  --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+  --shell-acrylic: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--surface-container-high) 78%, transparent) 0%,
+    color-mix(in srgb, var(--surface-container-low) 92%, transparent) 100%
+  );
+  --shell-rim: color-mix(in srgb, var(--on-surface) 14%, transparent);
+  --shell-inner-glow:
+    inset 0 1px 0 color-mix(in srgb, var(--on-surface) 16%, transparent),
+    inset 0 0 28px color-mix(in srgb, var(--primary) 6%, transparent);
+  --bezel-recess: linear-gradient(180deg, #090e10 0%, #0e1619 100%);
+  --pcb-trace: color-mix(in srgb, var(--primary) 11%, transparent);
+  --specimen-white: #f4fbff;
+  --specimen-glow: color-mix(in srgb, var(--specimen-white) 55%, transparent);
+  --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+  --coral-tint: color-mix(in srgb, var(--data-4) 15%, transparent);
+  --error-tint: color-mix(in srgb, var(--error) 16%, transparent);
+  --screw-metal: #2b3e46;
+  --screw-slot: #0c1214;
+  --positive: #87d69b;
+  --warning: #e8b954;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-headline {
+  font-family: var(--font-headline);
+  letter-spacing: var(--heading-tracking);
+}
+
+.font-mono-label {
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Retro-futuristic translucent handheld acrylic chassis */
+.handheld-chassis {
+  position: relative;
+  background: var(--shell-acrylic);
+  border: 1px solid var(--shell-rim);
+  box-shadow:
+    var(--shell-inner-glow),
+    0 24px 64px rgba(0, 0, 0, 0.55);
+  border-radius: var(--rounded-xl);
+}
+
+.handheld-panel {
+  background: var(--panel-gradient);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+}
+
+.specimen-bezel {
+  background: var(--bezel-recess);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded-lg);
+  box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.72);
+}
+
+/* Full-bleed responsive WebGL viewport container (prevents aspect collapse) */
+.brain-viewport-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 480px;
+  height: 590px;
+  border-radius: var(--rounded);
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      color-mix(in srgb, var(--primary) 14%, transparent) 0%,
+      color-mix(in srgb, var(--background) 96%, transparent) 66%
+    ),
+    var(--background);
+  border: var(--hairline);
+  cursor: grab;
+}
+
+.brain-viewport-wrap:active {
+  cursor: grabbing;
+}
+
+.brain-viewport-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@media (max-width: 768px) {
+  .brain-viewport-wrap {
+    min-height: 360px;
+    height: 400px;
+  }
+}
+
+/* Machined translucent console screw */
+.console-screw {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #46616c 0%, var(--screw-metal) 60%, #19262c 100%);
+  border: 1px solid rgba(237, 243, 245, 0.14);
+  position: relative;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.console-screw::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  right: 2px;
+  height: 2px;
+  background: var(--screw-slot);
+  transform: translateY(-50%) rotate(-32deg);
+  border-radius: 1px;
+}
+
+/* Subtle custom scrollbar for audit stream */
+.veklom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.veklom-scroll::-webkit-scrollbar-track {
+  background: var(--surface-container-low);
+}
+
+.veklom-scroll::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
+  border-radius: 9999px;
+}
+
+.veklom-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--outline);
+}
+
+/* Accessible focus outline */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

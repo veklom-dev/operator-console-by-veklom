@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEKLOM Agent In A Box — Sovereign AI Execution &amp; M2M Drive-Through</title>
+  <meta name="description" content="Sovereign AI execution boundary, live WebGPU/p5.js creative studio, and cryptographic M2M drive-through backed by Base Sepolia (84532) contracts and x402 / WebMCP discovery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B1219;
+      --surface: #101A24;
+      --surface-2: #152230;
+      --border: rgba(34, 211, 238, 0.18);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --text: #FFFFFF;
+      --muted: #94A3B8;
+      --slate-teal: #0B4F6C;
+      --cyan: #22D3EE;
+      --amber: #F59E0B;
+      --verified: #10B981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, pre, .mono { font-family: 'IBM Plex Mono', monospace; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(11, 18, 25, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 40;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .wordmark {
+      font-weight: 700; font-size: 18px; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .tagline {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.10em; color: var(--cyan);
+      display: block; margin-top: -2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 13px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--cyan); color: #0B1219; font-weight: 600; font-size: 13px;
+      padding: 10px 18px; border-radius: 6px; border: 1px solid var(--cyan);
+      transition: opacity 0.15s ease;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--text); font-weight: 500; font-size: 13px;
+      padding: 10px 18px; border-radius: 6px; border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em;
+      padding: 5px 10px; border-radius: 4px;
+      background: rgba(245, 158, 11, 0.12); color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(32px, 4.2vw, 48px);
+      font-weight: 700; line-height: 1.12; letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    h1 span { color: var(--cyan); }
+    .lead { color: var(--muted); font-size: 16px; max-width: 56ch; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .trust-strip {
+      display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--verified); margin-right: 6px; }
+
+    /* Live Screensaver Card */
+    .demo-frame {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+    }
+    .demo-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; border-bottom: 1px solid var(--border-subtle);
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted);
+    }
+    .demo-canvas-wrap { position: relative; height: 320px; background: #070C11; }
+    canvas#screensaver { width: 100%; height: 100%; display: block; }
+    .demo-overlay {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-end; padding: 20px;
+      background: linear-gradient(to top, rgba(11,18,25,0.88) 0%, transparent 55%);
+    }
+
+    /* Sections */
+    section { padding: 48px 0; border-top: 1px solid var(--border-subtle); }
+    h2 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+
+    /* Drive-through lane */
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .step {
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: 8px; padding: 16px;
+    }
+    .step-num {
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .step h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .step p { font-size: 12px; color: var(--muted); }
+
+    /* M2M + On-chain Grid */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: 8px; padding: 20px;
+    }
+    .card h3 { font-size: 16px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+    .kv {
+      display: flex; justify-content: space-between; gap: 12px;
+      padding: 8px 0; border-bottom: 1px solid var(--border-subtle);
+      font-size: 12px;
+    }
+    .kv:last-child { border-bottom: none; }
+    .kv .k { color: var(--muted); }
+    .kv .v { font-family: 'IBM Plex Mono', monospace; color: var(--text); text-align: right; word-break: break-all; }
+    .kv .v a { color: var(--cyan); }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0 40px; font-size: 12px; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    @media (max-width: 900px) {
+      .hero, .grid-2 { grid-template-columns: 1fr; }
+      .grid-5 { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <!-- VEKLOM Master Mark: Flat geometric outer hexagon + V + inner cyan brackets (32px+) -->
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-label="VEKLOM Master Mark">
+          <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="#FFFFFF" stroke-width="4" fill="none" />
+          <polyline points="20,18 14,22 14,42 20,46" stroke="#22D3EE" stroke-width="2" fill="none" />
+          <polyline points="44,18 50,22 50,42 44,46" stroke="#22D3EE" stroke-width="2" fill="none" />
+          <polygon points="20,19 27,19 32,37 37,19 44,19 34,47 30,47" fill="#FFFFFF" />
+        </svg>
+        <div>
+          <span class="wordmark">VEKLOM</span>
+          <span class="tagline">INTELLIGENCE. ENGINEERED. VERIFIED.</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#drive-through">M2M Drive-Through</a>
+        <a href="#contracts">On-Chain (84532)</a>
+        <a href="#discovery">Discovery</a>
+        <a class="btn-primary" href="/">Open Agent In A Box →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div>
+        <div class="badge">UI ACCENT · VEKLOM-UNIFIED-SESSION-001 · LIVE</div>
+        <h1>Agent In A Box.<br /><span>Governed for Humans &amp; Machines.</span></h1>
+        <p class="lead">
+          A sovereign AI execution boundary and creative coding studio backed by deterministic policy gates,
+          append-only SHA-256 receipts, and live Base Sepolia spend gates. Click in to build visually — or
+          route autonomous agents straight through the <strong>WebMCP / x402 drive-through</strong>.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="/">Launch Agent In A Box →</a>
+          <a class="btn-secondary" href="#discovery">M2M Discovery Manifests</a>
+        </div>
+        <div class="trust-strip">
+          <span><span class="dot"></span>Veklom Inc. (CBCA 18464669)</span>
+          <span><span class="dot"></span>Base Sepolia 84532</span>
+          <span><span class="dot"></span>Montréal residency</span>
+        </div>
+      </div>
+
+      <div class="demo-frame">
+        <div class="demo-bar">
+          <span>AGENT IN A BOX · SCREENSAVER DEMO</span>
+          <span style="color:var(--cyan);">WebGL2 / 2D Preview</span>
+        </div>
+        <div class="demo-canvas-wrap">
+          <canvas id="screensaver"></canvas>
+          <div class="demo-overlay">
+            <a class="btn-primary" href="/">Enter Live Studio →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="drive-through">
+      <h2>The Machine-to-Machine Drive-Through</h2>
+      <p class="sub">In and out in 5 deterministic steps — zero guesswork, zero prompt-only authority.</p>
+      <div class="grid-5">
+        <div class="step">
+          <div class="step-num">01 · DISCOVER</div>
+          <h3>Manifests</h3>
+          <p>Agents read <code>/.well-known/x402</code>, <code>agent-card.json</code>, and <code>ard.json</code> for tools &amp; pricing.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02 · AUTHORIZE</div>
+          <h3>MCP &amp; Policy</h3>
+          <p>Stateless session handle + inline authority gate checks capabilities &amp; spend bounds.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03 · EXECUTE</div>
+          <h3>Bounded Run</h3>
+          <p>Executes inside an opaque-origin sandbox with monotonic version concurrency.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04 · SEAL</h3>
+          <h3>SHA-256 Receipt</h3>
+          <p>Writes RFC 8785 digest to the append-only ledger and optional Base Sepolia anchor.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">05 · ITERATE</div>
+          <h3>Structured JSON</h3>
+          <p>Returns machine-readable verification evidence so agents fix &amp; re-run cleanly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contracts">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Base Sepolia Contracts (Chain ID 84532) <span style="color:var(--verified);font-size:11px;font-family:'IBM Plex Mono',monospace;">● VERIFIED</span></h3>
+          <div class="kv"><span class="k">VeklomSafetyRegistry</span><span class="v">0x7F4C0f86A3B0063eecD490D11d1780F1267099dC</span></div>
+          <div class="kv"><span class="k">VeklomEthicalSlashingDispatcher</span><span class="v">0xE16D6a7ceb7E4776d1473A4b6e0B855ec88041bD</span></div>
+          <div class="kv"><span class="k">VeklomAuthorityGate</span><span class="v">0xF5F026019080C5fd0Ff9e43A8e17C97D7384bd12</span></div>
+          <div class="kv"><span class="k">OperatorStakingFactory</span><span class="v">0x7abDd1C8820000d36c03c7BE9AECe4AC36bDf7dA</span></div>
+        </div>
+
+        <div class="card" id="discovery">
+          <h3>Machine-Side Economy &amp; Live Endpoints</h3>
+          <div class="kv"><span class="k">Flagship Site</span><span class="v"><a href="https://veklom.com/">https://veklom.com/</a></span></div>
+          <div class="kv"><span class="k">x402 Payment Discovery</span><span class="v"><a href="https://veklom.com/.well-known/x402">/.well-known/x402</a></span></div>
+          <div class="kv"><span class="k">Agent Card</span><span class="v"><a href="https://veklom.com/.well-known/agent-card.json">/.well-known/agent-card.json</a></span></div>
+          <div class="kv"><span class="k">ARD Manifest</span><span class="v"><a href="https://veklom.com/.well-known/ard.json">/.well-known/ard.json</a></span></div>
+          <div class="kv"><span class="k">Local Console API</span><span class="v">http://127.0.0.1:4000/api/health</span></div>
+          <div class="kv"><span class="k">Public Status</span><span class="v"><a href="https://stats.uptimerobot.com/D9Kco7AMLn">UptimeRobot Live</a></span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Veklom Inc. · Federal CBCA Corp ID 18464669 · CRA BN 731336178 RC0001</span>
+      <span class="mono">anthony@veklom.com · Ontario, Canada</span>
+    </footer>
+  </main>
+
+  <script>
+    // Lightweight, zero-dependency Agent In A Box screensaver preview
+    const canvas = document.getElementById('screensaver');
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, t = 0;
+    const nodes = Array.from({ length: 42 }, (_, i) => ({
+      a: (i / 42) * Math.PI * 2,
+      r: 50 + (i % 5) * 18,
+      s: 0.004 + (i % 4) * 0.0015
+    }));
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      w = canvas.width = Math.max(1, Math.floor(rect.width * devicePixelRatio));
+      h = canvas.height = Math.max(1, Math.floor(rect.height * devicePixelRatio));
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    function frame() {
+      t += 0.016;
+      ctx.fillStyle = 'rgba(7, 12, 17, 0.22)';
+      ctx.fillRect(0, 0, w, h);
+      const cx = w / 2, cy = h / 2, scale = Math.min(w, h) / 300;
+      const pts = nodes.map((n, i) => {
+        const ang = n.a + t * (i % 2 === 0 ? 1 : -0.7) * n.s * 60;
+        const rad = (n.r + Math.sin(t * 1.4 + i) * 10) * scale;
+        return [cx + Math.cos(ang) * rad, cy + Math.sin(ang * 1.2) * rad * 0.72];
+      });
+      ctx.lineWidth = 1 * devicePixelRatio;
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const dx = pts[i][0] - pts[j][0], dy = pts[i][1] - pts[j][1];
+          const d = Math.hypot(dx, dy);
+          if (d < 78 * scale) {
+            ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - d / (78 * scale)) * 0.35})`;
+            ctx.beginPath(); ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(pts[j][0], pts[j][1]); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = i % 7 === 0 ? '#10B981' : '#22D3EE';
+        ctx.beginPath(); ctx.arc(pts[i][0], pts[i][1], 2.2 * devicePixelRatio, 0, Math.PI * 2); ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    frame();
+  </script>
+</body>
+</html>

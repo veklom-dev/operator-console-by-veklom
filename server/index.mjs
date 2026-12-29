@@ -11,7 +11,7 @@ import { WebSocketServer } from "ws";
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * VEKLOM Operator Console — Real Local Control-Plane Server
+ * VEKLOM Operator Console â€” Real Local Control-Plane Server
  * - Zero mock data, zero fake timers, zero fabricated hardware metrics.
  * - Real Node crypto SHA-256 append-only Merkle-chained ledger on disk (data/veklom-ledger.jsonl).
  * - Real host OS probes via node:os and high-resolution timings via process.hrtime.bigint().
@@ -36,7 +36,7 @@ const HOST = process.env.VEKLOM_API_HOST || "127.0.0.1";
 const TERRARIUM_URL =
   process.env.VEKLOM_TERRARIUM_URL || "http://127.0.0.1:7070";
 const VSWITCH_URL = process.env.VEKLOM_VSWITCH_URL || "http://127.0.0.1:4400";
-const AGENT_BOX_URL = process.env.VEKLOM_AGENT_BOX_URL || "http://127.0.0.1:3000";
+const AGENT_BOX_URL = process.env.VEKLOM_AGENT_BOX_URL || "http://127.0.0.1:4100";
 
 // Deployed Base Sepolia (Chain ID 84532) contracts verified on-chain 2026-12-23
 const BASE_SEPOLIA_CONTRACTS = {
@@ -165,7 +165,7 @@ function authorize(request, gates, cost) {
 }
 const healthy = () => verifyLedgerChain(readLedgerEntries()).valid;
 
-// CORS for local Vite dev server (port 4070 — clear of CapabilityOS :3000-3099)
+// CORS for local Vite dev server (port 4070 â€” clear of CapabilityOS :3000-3099)
 app.use((req, res, next) => {
   const origin = req.headers.origin;
   if (

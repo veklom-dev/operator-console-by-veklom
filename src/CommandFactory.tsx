@@ -31,8 +31,14 @@ import * as Menu from "@radix-ui/react-context-menu";
 import {
   API_BASE,
   fetchRealHealth,
+  isLocalOperatorOrigin,
   type RealHealthSnapshot,
 } from "./lib/realTelemetry";
+import {
+  VeklomEcosystemHeader,
+  VeklomEcosystemSections,
+  useVeklomLocale,
+} from "./kit/VeklomEcosystemKit";
 import "./stage.css";
 
 const titles = [
@@ -332,6 +338,8 @@ export default function App() {
       );
     }
   }
+  const [locale] = useVeklomLocale();
+  const [edgeConsoleMsg, setEdgeConsoleMsg] = useState("Ready");
   const [session, setSession] = useState("");
   const [signing, setSigning] = useState(false);
   const [token, setToken] = useState(""),
@@ -373,6 +381,9 @@ export default function App() {
     let active = true,
       timer: number;
     async function tick() {
+      if (!import.meta.env.DEV && !isLocalOperatorOrigin()) {
+        return;
+      }
       const [next, cat] = await Promise.all([
         fetchRealHealth(),
         fetch(API_BASE + "/api/skills", { signal: AbortSignal.timeout(4500) })
@@ -549,8 +560,110 @@ export default function App() {
       ((session || catalog?.triadSessionConfigured) &&
         catalog?.carbonConfigured &&
         catalog.fabricEpoch != null));
+  const verifyConsoleOnEdge = async () => {
+    setEdgeConsoleMsg(locale === "fr-CA" ? "Vérification Edge..." : "Verifying on Edge...");
+    try {
+      const res = await fetch("https://vgpu.veklom.com/api/v1/fabric/offload", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: [
+            {
+              id: "operator-console-dispatch",
+              payloadText: `OPERATOR_CONSOLE::MODE=${mode}::TASK=${task}::CARDS=${cards.length}`,
+              windowSize: 64,
+            },
+          ],
+        }),
+      });
+      const data = await res.json();
+      setEdgeConsoleMsg(`HTTP ${res.status} · ${String(data?.items?.[0]?.digest ?? data?.digest ?? "verified").slice(0, 22)}...`);
+    } catch (err) {
+      setEdgeConsoleMsg(`Edge error: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  };
+
   return (
+    <div style={{ minHeight: "100vh", background: "#0B1219", color: "#FFFFFF" }}>
+      <VeklomEcosystemHeader
+        activeProduct="console"
+        productLabel="Operator Console"
+        primaryCtaHref="#console-stage"
+        primaryCtaLabel={locale === "fr-CA" ? "Console 3D ↓" : "3D Console ↓"}
+      />
+
+      <section
+        style={{
+          borderBottom: "1px solid #1E3345",
+          background: "#0B1219",
+          padding: "16px 24px",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: 1200,
+            margin: "0 auto",
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 14,
+          }}
+        >
+          <div>
+            <div style={{ fontFamily: "IBM Plex Mono, monospace", fontSize: 11, color: "#22D3EE", textTransform: "uppercase", letterSpacing: "0.08em" }}>
+              {locale === "fr-CA"
+                ? "VEKLOM INC. · LCSA #1846466-9 · CONSOLE OPÉRATEUR HYBRIDE V2/V3"
+                : "VEKLOM INC. · CBCA #1846466-9 · HYBRID V2/V3 OPERATOR CONSOLE"}
+            </div>
+            <h1 style={{ marginTop: 4, fontSize: 20, fontWeight: 700, color: "#FFFFFF" }}>
+              {locale === "fr-CA"
+                ? "Console opérateur — Routage local des compétences, télémétrie et approbations humaines"
+                : "Operator Console — Local Skill Routing, 3D Brain Telemetry & Human Authority"}
+            </h1>
+            <div style={{ marginTop: 6, fontSize: 12, color: "#94A3B8" }}>
+              <a href="https://console-legacy.veklom.com" style={{ color: "#22D3EE", textDecoration: "underline" }}>
+                {locale === "fr-CA" ? "Miroir de gouvernance VGS-004 (console-legacy.veklom.com) ↗" : "VGS-004 Governance Mirror (console-legacy.veklom.com) ↗"}
+              </a>
+            </div>
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}>
+            <button
+              type="button"
+              onClick={() => void verifyConsoleOnEdge()}
+              style={{
+                borderRadius: 8,
+                border: "1px solid rgba(34, 211, 238, 0.45)",
+                background: "rgba(34, 211, 238, 0.14)",
+                padding: "8px 14px",
+                fontFamily: "IBM Plex Mono, monospace",
+                fontSize: 12,
+                fontWeight: 600,
+                color: "#A5F3FC",
+                cursor: "pointer",
+              }}
+            >
+              {locale === "fr-CA" ? "Vérifier l’envoi sur Edge" : "Verify Dispatch on Edge"}
+            </button>
+            <span
+              style={{
+                borderRadius: 8,
+                border: "1px solid #1E3345",
+                background: "#0E1721",
+                padding: "8px 12px",
+                fontFamily: "IBM Plex Mono, monospace",
+                fontSize: 12,
+                color: "#CBD5E1",
+              }}
+            >
+              {edgeConsoleMsg}
+            </span>
+          </div>
+        </div>
+      </section>
+
     <div
+      id="console-stage"
       className={"factory skin" + theme}
       style={
         {
@@ -1250,6 +1363,16 @@ export default function App() {
           </footer>
         </main>
       </div>
+    </div>
+
+    <VeklomEcosystemSections
+      activeProduct="console"
+      productLabel="Operator Console"
+      repo="operator-console-by-veklom"
+      packageName="operator-console-by-veklom · console.veklom.com"
+      cliCommand="git clone https://github.com/veklom-dev/operator-console-by-veklom.git"
+      quickstartCmd="npm install && npm run build"
+    />
     </div>
   );
 }

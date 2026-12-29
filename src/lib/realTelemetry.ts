@@ -7,7 +7,17 @@
  * Never fabricates metrics: returns explicit unavailable/disconnected state if offline.
  */
 
-export const API_BASE = import.meta.env.DEV ? 'http://127.0.0.1:4000' : window.location.origin;
+export function isLocalOperatorOrigin(): boolean {
+  if (typeof window === 'undefined') return false;
+  const h = window.location.hostname;
+  return h === 'localhost' || h === '127.0.0.1';
+}
+
+export const API_BASE = import.meta.env.DEV
+  ? 'http://127.0.0.1:4000'
+  : typeof window !== 'undefined' && isLocalOperatorOrigin()
+    ? window.location.origin
+    : 'https://vgpu.veklom.com';
 
 export interface RealHealthSnapshot {
   ok: boolean;
@@ -97,6 +107,9 @@ export async function sha256HexAsync(input: string): Promise<string> {
 }
 
 export async function fetchRealHealth(): Promise<RealHealthSnapshot | null> {
+  if (!import.meta.env.DEV && !isLocalOperatorOrigin()) {
+    return null;
+  }
   try {
     const resp = await fetch(`${API_BASE}/api/health`, {signal:AbortSignal.timeout(4000)});
     if (!resp.ok) return null;
@@ -111,6 +124,9 @@ export async function recordLedgerEvent(
   source: string,
   data: Record<string, unknown>
 ): Promise<LedgerEntry | null> {
+  if (!import.meta.env.DEV && !isLocalOperatorOrigin()) {
+    return null;
+  }
   try {
     const resp = await fetch(`${API_BASE}/api/ledger/record`, {
       method: 'POST',

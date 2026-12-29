@@ -49,6 +49,14 @@ export function Switchboard({
   const [steps, set] = useState<Step[]>([]),
     [online, connect] = useState(false);
   useEffect(() => {
+    const isLocal =
+      import.meta.env.DEV ||
+      (typeof window !== 'undefined' &&
+        (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'));
+    if (!isLocal) {
+      connect(false);
+      return;
+    }
     const source = new EventSource(base + "/api/switchboard");
     source.onmessage = (e) => {
       set(JSON.parse(e.data));

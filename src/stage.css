@@ -15,10 +15,10 @@ h2,
 p {
   margin: 0;
 }
-button,
-select,
-input,
-textarea {
+.factory button,
+.factory select,
+.factory input,
+.factory textarea {
   color: inherit;
   font: inherit;
   background: #152322;
@@ -29,28 +29,28 @@ textarea {
     background 0.2s,
     border-color 0.2s;
 }
-button,
-select,
-summary {
+.factory button,
+.factory select,
+.factory summary {
   cursor: pointer;
 }
-button,
-.guard,
-header strong,
-header,
-footer,
-.stagehead,
-.bar {
+.factory button,
+.factory .guard,
+.factory header strong,
+.factory header,
+.factory footer,
+.factory .stagehead,
+.factory .bar {
   display: flex;
   align-items: center;
   gap: 9px;
 }
-button:hover,
-select:hover {
+.factory button:hover,
+.factory select:hover {
   background: #253933;
   border-color: #75928b;
 }
-button:disabled {
+.factory button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
@@ -78,42 +78,42 @@ button:disabled {
   --line: #76bbe534;
   --accent: #95dbff;
 }
-header {
+.factory header {
   min-height: 68px;
   border-bottom: 1px solid #263735;
   padding: 10px 24px;
   gap: 24px;
   flex-wrap: wrap;
 }
-header strong {
+.factory header strong {
   letter-spacing: 0.12em;
   font-size: 16px;
   margin-right: auto;
 }
-em,
-.eyebrow,
-small,
-footer,
-pre,
-.guard {
+.factory em,
+.factory .eyebrow,
+.factory small,
+.factory footer,
+.factory pre,
+.factory .guard {
   font:
     12px/1.6 Consolas,
     monospace;
   color: #afc6bf;
   letter-spacing: 0;
 }
-em {
+.factory em {
   border-left: 1px solid #47635b;
   padding-left: 14px;
   margin-left: 6px;
 }
-header svg,
-.eyebrow,
-.bar svg,
-a {
+.factory header svg,
+.factory .eyebrow,
+.factory .bar svg,
+.factory a {
   color: var(--accent);
 }
-header span {
+.factory header span {
   font-size: 13px;
   color: #bcd2cc;
 }
@@ -308,7 +308,7 @@ article small {
     animation: none;
   }
 }
-footer {
+.factory footer {
   border-top: 1px solid #ffffff20;
   padding: 12px 22px;
   flex-wrap: wrap;

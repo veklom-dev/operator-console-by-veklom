@@ -7,3 +7,4 @@ coverage/
 .env*
 !.env.example
 data/permits.sqlite3*
+.veklom-artifacts/

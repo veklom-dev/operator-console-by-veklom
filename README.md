@@ -1,3 +1,5 @@
+> **Canonical Repository Notice:** This repository (`veklom-dev/operator-console-by-veklom`) is the **canonical** Operator Console repository by Veklom Inc. The companion repository `veklom-dev/veklom-operator-console` is a governance-docs mirror.
+
 <div align="center">
 
 <img src="./public/veklom-logo.svg" alt="VEKLOM" width="220" />
@@ -33,13 +35,13 @@ A VEKLOM Technology Product
 | Development Status | `IMPLEMENTED` |
 | Verification Status | `IMPLEMENTED` (self-tested locally; independent audit `PENDING`) |
 | Ownership Status | `PENDING_VERIFICATION` |
-| License | Pending review (`LICENSE`) |
+| License | See [`LICENSE`](./LICENSE) (All Rights Reserved — Evaluation & Discovery Only) |
 | Maintainer | `anthony@veklom.com` |
 | Last Reviewed | `2026-12-28` |
 
 Corporate identity verification:
 - Legal name: **Veklom Inc.**
-- Incorporation number: **CBCA #18464669** (CRA BN: `731336178 RC0001`)
+- Incorporation number: **CBCA #18464669**
 - Corporate record reference: [Corporations Canada Federal Search](http://ised-isde.canada.ca/cc/lgcy/fdrlCrpDtls.html?corpId=18464669&locale=en_CA)
 - Verification date: `2026-12-23`
 
@@ -99,7 +101,7 @@ It pairs a React/Vite operator UI (`:4070`) and standalone Brand Identity landin
 - **Restricted Mutation Surface:** `POST /api/unified-session/receipt` (loopback-only; `POST /api/ledger/record` fails closed with HTTP `403`).
 - **Port Allocation (Zero Overlap):** Operator Console UI `:4070` · API & Ledger `:4000` · Terrarium `:7070` · VSwitch `:4400` · `agent-in-a-box` `:3000`.
 - **On-Chain Contracts (Base Sepolia, Chain ID `84532`):**
-  - `VeklomSafetyRegistry`: `0x7F4C0f86A3B0063eecD490D11d1780F1267099dC`
+  - `VeklomSafetyRegistry` *(TESTNET-ONLY & UNAUDITED)*: `0x7F4C0f86A3B0063eecD490D11d1780F1267099dC`
   - `VeklomEthicalSlashingDispatcher`: `0xE16D6a7ceb7E4776d1473A4b6e0B855ec88041bD`
   - `VeklomAuthorityGate`: `0xF5F026019080C5fd0Ff9e43A8e17C97D7384bd12`
   - `OperatorStakingFactory`: `0x7abDd1C8820000d36c03c7BE9AECe4AC36bDf7dA`

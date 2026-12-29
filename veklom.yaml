@@ -1,203 +1,214 @@
 # ============================================================
 # VEKLOM CORPORATE REPOSITORY MANIFEST
-# Standard: VGS-004
-# Schema Version: 1.0.0-draft
+# Standard: VGS-004 Corporate Release Gate v1.0
+# Descriptive metadata only; approved_for_publication stays false
+# until formal legal, security, and corporate sign-off.
 # ============================================================
 
 schema:
-  id: "VGS-004"
-  version: "1.0.0-draft"
-  manifest_type: "corporate-product"
-  visibility: "public"
-  validation_status: "PENDING"
-  last_reviewed: "2026-12-28"
-
+  id: VGS-004
+  version: 1.0.0
+  manifest_type: corporate-product
+  visibility: public
+  validation_status: CONDITIONAL_PASS
+  last_reviewed: '2026-12-29'
 organization:
-  legal_name: "Veklom Inc."
-  brand_name: "VEKLOM"
-  jurisdiction: "CA"
-  province: "ON"
-  governing_statute: "Canada Business Corporations Act"
+  legal_name: Veklom Inc.
+  brand_name: VEKLOM
+  jurisdiction: CA
+  province: 'ON'
+  governing_statute: Canada Business Corporations Act
   incorporation:
-    status: "INCORPORATED"
-    corporation_number: "18464669"
-    verification_status: "REPORTED"
-    evidence_reference: "http://ised-isde.canada.ca/cc/lgcy/fdrlCrpDtls.html?corpId=18464669&locale=en_CA"
-  website: "https://veklom.com"
-  tagline: "Where Cloud Meets Its Private Side."
+    status: INCORPORATED
+    corporation_number: '18464669'
+    verification_status: REPORTED
+    evidence_reference: http://ised-isde.canada.ca/cc/lgcy/fdrlCrpDtls.html?corpId=18464669&locale=en_CA
+  website: https://veklom.com
+  tagline: Where Cloud Meets Its Private Side.
   government_affiliation:
     claimed: false
     endorsement_claimed: false
-
 product:
-  id: "VKLM-OPS-CONSOLE-001"
-  name: "Operator Console by Veklom"
-  slug: "operator-console-by-veklom"
-  division: "Control Plane & Verification"
-  category: "AI Governance & Telemetry Console"
-  summary: "Real local control-plane API, append-only SHA-256 disk ledger, and epistemic verification console bridging agent-in-a-box, veklom-terrarium, VSwitch, and Base Sepolia."
-  description: >
-    VEKLOM Operator Console separates AI rhetorical confidence from empirical
-    verification coverage. It provides a React/Vite operator UI (port 4070),
-    a local Express control-plane API (port 4000) backed by an append-only
-    SHA-256 hash-chained ledger (data/veklom-ledger.jsonl), constant-time
-    bitwise LUT guard engines, and a standalone Brand-Identity landing page.
-  version: "0.1.0"
-  development_status: "IMPLEMENTED"
-  commercial_status: "PREVIEW"
-  canonical_url: "https://veklom.com"
+  id: VKLM-OPS-CONSOLE-001
+  name: Operator Console by Veklom
+  slug: operator-console-by-veklom
+  division: Control Plane & Verification
+  category: AI Governance & Telemetry Console
+  summary: Real local control-plane API, append-only SHA-256 disk ledger, and epistemic verification console bridging agent-in-a-box,
+    veklom-terrarium, VSwitch, and Base Sepolia.
+  description: 'VEKLOM Operator Console separates AI rhetorical confidence from empirical verification coverage. It provides
+    a React/Vite operator UI (port 4070), a local Express control-plane API (port 4000) backed by an append-only SHA-256 hash-chained
+    ledger (data/veklom-ledger.jsonl), constant-time bitwise LUT guard engines, and a standalone Brand-Identity landing page.
+
+    '
+  version: 0.1.0
+  development_status: IMPLEMENTED
+  commercial_status: PREVIEW
+  canonical_url: https://veklom.com
   documentation_url: null
   audiences:
-    - "DEVELOPERS"
-    - "ENTERPRISE_EVALUATORS"
+  - DEVELOPERS
+  - ENTERPRISE_EVALUATORS
   intended_use_cases:
-    - "Local monitoring of agent-in-a-box, veklom-terrarium, and VSwitch"
-    - "SHA-256 hash-chained receipt auditing"
-    - "Epistemic calibration gap inspection (Bar vs. VCS)"
+  - Local monitoring of agent-in-a-box, veklom-terrarium, and VSwitch
+  - SHA-256 hash-chained receipt auditing
+  - Epistemic calibration gap inspection (Bar vs. VCS)
   excluded_use_cases:
-    - "Production deployment without OAuth/RBAC and legal review"
-    - "Claiming standalone regulatory compliance certification"
-
+  - Production deployment without OAuth/RBAC and legal review
+  - Claiming standalone regulatory compliance certification
 repository:
-  id: "VKLM-REPO-OPS-CONSOLE"
-  name: "operator-console-by-veklom"
-  url: "https://github.com/veklom-dev/operator-console-by-veklom"
-  classification: "SOURCE"
-  visibility: "PUBLIC"
-  implementation_access: "PUBLIC"
+  id: VKLM-REPO-104
+  name: operator-console-by-veklom
+  url: https://github.com/veklom-dev/operator-console-by-veklom
+  classification: SOURCE
+  visibility: PUBLIC
+  implementation_access: PUBLIC
   source_code_included: true
   binaries_included: false
-  default_branch: "main"
+  default_branch: main
   documentation:
-    readme: "README.md"
-    architecture: "docs/ARCHITECTURE.md"
-    limitations: "docs/KNOWN_LIMITATIONS.md"
-    reproducibility: "docs/REPRODUCIBILITY.md"
-    evidence_register: "docs/EVIDENCE_REGISTER.md"
-
+    readme: README.md
+    architecture: docs/ARCHITECTURE.md
+    limitations: docs/KNOWN_LIMITATIONS.md
+    reproducibility: docs/REPRODUCIBILITY.md
+    evidence_register: docs/EVIDENCE_REGISTER.md
 capabilities:
-  registry: null
   entries:
-    - id: "VKLM-CAP-001"
-      name: "Append-Only SHA-256 Disk Ledger"
-      description: "Verifies and appends hash-chained JSONL receipts via Node crypto SHA-256."
-      status: "IMPLEMENTED"
-      evidence_ids: ["VKLM-EVD-001"]
-      supported_versions: ["0.1.0"]
-      supported_environments: ["Node.js >= 22 (Windows/Linux)"]
-      falsification_condition: "Any tampered entry in data/veklom-ledger.jsonl passes /api/ledger/verify."
-      last_verified: "2026-12-27"
-    - id: "VKLM-CAP-002"
-      name: "Unified Session Receipt Bridge"
-      description: "Accepts VEKLOM-UNIFIED-SESSION-001 receipts from agent-in-a-box at POST /api/unified-session/receipt."
-      status: "IMPLEMENTED"
-      evidence_ids: ["VKLM-EVD-001"]
-      supported_versions: ["0.1.0"]
-      supported_environments: ["Localhost HTTP :4000"]
-      falsification_condition: "Receipt POST returns 201 without being written and verified in the hash chain."
-      last_verified: "2026-12-27"
-    - id: "VKLM-CAP-003"
-      name: "Constant-Time Bitwise LUT Guards"
-      description: "48-byte, 8-byte-aligned branchless LUT guards for RCPT-1410, 1411, and 1412."
-      status: "IMPLEMENTED"
-      evidence_ids: ["VKLM-EVD-002"]
-      supported_versions: ["0.1.0"]
-      supported_environments: ["Node.js >= 22 with tsx"]
-      falsification_condition: "Any NaN/Inf/null input or E-Stop state returns ALLOW."
-      last_verified: "2026-12-19"
-
+  - id: VKLM-CAP-001
+    name: Append-Only SHA-256 Disk Ledger
+    description: Verifies and appends hash-chained JSONL receipts via Node crypto SHA-256.
+    status: IMPLEMENTED
+    evidence_ids:
+    - VKLM-EVD-001
+    supported_versions:
+    - 0.1.0
+    supported_environments:
+    - Node.js >= 22 (Windows/Linux)
+    falsification_condition: Any tampered entry in data/veklom-ledger.jsonl passes /api/ledger/verify.
+    last_verified: '2026-12-27'
+  - id: VKLM-CAP-002
+    name: Unified Session Receipt Bridge
+    description: Accepts VEKLOM-UNIFIED-SESSION-001 receipts from agent-in-a-box at POST /api/unified-session/receipt.
+    status: IMPLEMENTED
+    evidence_ids:
+    - VKLM-EVD-001
+    supported_versions:
+    - 0.1.0
+    supported_environments:
+    - Localhost HTTP :4000
+    falsification_condition: Receipt POST returns 201 without being written and verified in the hash chain.
+    last_verified: '2026-12-27'
+  - id: VKLM-CAP-003
+    name: Constant-Time Bitwise LUT Guards
+    description: 48-byte, 8-byte-aligned branchless LUT guards for RCPT-1410, 1411, and 1412.
+    status: IMPLEMENTED
+    evidence_ids:
+    - VKLM-EVD-002
+    supported_versions:
+    - 0.1.0
+    supported_environments:
+    - Node.js >= 22 with tsx
+    falsification_condition: Any NaN/Inf/null input or E-Stop state returns ALLOW.
+    last_verified: '2026-12-19'
 limitations:
-  registry: null
   entries:
-    - id: "VKLM-LIM-001"
-      description: "Ring-0 PMU counters (L3 miss rate, perplexity delta) are unavailable in Ring-3 Node.js and reported as null."
-      impact: "Hardware-level cache metrics require an external PMU/model backend."
-      mitigation: "API explicitly returns null instead of fabricating metrics."
-      status: "OPEN"
-      last_reviewed: "2026-12-28"
-    - id: "VKLM-LIM-002"
-      description: "Base Sepolia contracts are on testnet (Chain ID 84532), not Base Mainnet."
-      impact: "Testnet deployment is for verification and staging only."
-      mitigation: "Mainnet deployment gated on human multisig and security review."
-      status: "OPEN"
-      last_reviewed: "2026-12-28"
-
+  - id: VKLM-LIM-001
+    description: Ring-0 PMU counters (L3 miss rate, perplexity delta) are unavailable in Ring-3 Node.js and reported as null.
+    impact: Hardware-level cache metrics require an external PMU/model backend.
+    mitigation: API explicitly returns null instead of fabricating metrics.
+    status: OPEN
+    last_reviewed: '2026-12-28'
+  - id: VKLM-LIM-002
+    description: Base Sepolia contracts are on testnet (Chain ID 84532), not Base Mainnet.
+    impact: Testnet deployment is for verification and staging only.
+    mitigation: Mainnet deployment gated on human multisig and security review.
+    status: OPEN
+    last_reviewed: '2026-12-28'
 architecture:
-  public_documentation: "docs/ARCHITECTURE.md"
+  public_documentation: docs/ARCHITECTURE.md
   components:
-    - "React/Vite Operator UI (:4070)"
-    - "Express Control-Plane API + SHA-256 Disk Ledger (:4000)"
-    - "Standalone Brand Landing Page (public/landing.html)"
+  - React/Vite Operator UI (:4070)
+  - Express Control-Plane API + SHA-256 Disk Ledger (:4000)
+  - Standalone Brand Landing Page (public/landing.html)
   interfaces:
-    public: ["/landing.html", "/api/health", "/api/ledger", "/api/ledger/verify"]
+    public:
+    - /landing.html
+    - /api/health
+    - /api/ledger
+    - /api/ledger/verify
     authenticated: []
-    restricted: ["/api/unified-session/receipt"]
+    restricted:
+    - /api/unified-session/receipt
   trust_boundaries:
     documented: false
     reference: null
   external_dependencies:
-    - "veklom-terrarium (optional, :7070)"
-    - "VSwitch (optional, :4400)"
-    - "agent-in-a-box (optional, :3000)"
+  - veklom-terrarium (optional, :7070)
+  - VSwitch (optional, :4400)
+  - agent-in-a-box (optional, :3000)
   deployment:
-    supported_operating_systems: ["Windows", "Linux", "macOS"]
-    supported_architectures: ["x64", "arm64"]
+    supported_operating_systems:
+    - Windows
+    - Linux
+    - macOS
+    supported_architectures:
+    - x64
+    - arm64
     container_required: false
     minimum_memory_gb: null
     minimum_storage_gb: null
-
 distribution:
-  availability: "NOT_PUBLISHED"
+  availability: NOT_PUBLISHED
   official_download_url: null
   release_page: null
-  installation_guide: "README.md#08-installation--downloads"
+  installation_guide: README.md#08-installation--downloads
   quick_start_verified: true
-  supported_package_formats: ["npm"]
+  supported_package_formats:
+  - npm
   integrity:
     sha256_available: true
     signed_artifacts: false
     provenance_available: false
     sbom_available: false
-
 verification:
-  overall_status: "PENDING"
+  overall_status: PENDING
   reproducibility:
     documented: true
     independently_reproduced: false
-    instructions: "README.md#08-installation--downloads"
+    instructions: README.md#08-installation--downloads
   evidence_registry: null
   evidence:
-    - id: "VKLM-EVD-001"
-      claim_id: "VKLM-CAP-001"
-      status: "IMPLEMENTED"
-      evidence_type: "TEST_REPORT"
-      artifact_url: null
-      artifact_sha256: null
-      source_commit: null
-      environment_reference: "Windows 11 / Node v22.23.5"
-      test_date: "2026-12-27"
-      independent_verification: false
-    - id: "VKLM-EVD-002"
-      claim_id: "VKLM-CAP-003"
-      status: "IMPLEMENTED"
-      evidence_type: "TEST_REPORT"
-      artifact_url: null
-      artifact_sha256: null
-      source_commit: null
-      environment_reference: "25/25 engine tests passed via npx tsx --test"
-      test_date: "2026-12-19"
-      independent_verification: false
+  - id: VKLM-EVD-001
+    claim_id: VKLM-CAP-001
+    status: DEVELOPER_REPORTED
+    evidence_type: TEST_REPORT
+    artifact_url: null
+    artifact_sha256: null
+    source_commit: null
+    environment_reference: Windows 11 / Node v22.23.5
+    test_date: '2026-12-27'
+    independent_verification: false
+  - id: VKLM-EVD-002
+    claim_id: VKLM-CAP-003
+    status: DEVELOPER_REPORTED
+    evidence_type: TEST_REPORT
+    artifact_url: null
+    artifact_sha256: null
+    source_commit: null
+    environment_reference: 25/25 engine tests passed via npx tsx --test
+    test_date: '2026-12-19'
+    independent_verification: false
   ci:
     provider: null
     workflow_reference: null
     last_successful_run: null
-
 security:
-  policy: "SECURITY.md"
-  threat_model: "docs/THREAT_MODEL.md"
+  policy: SECURITY.md
+  threat_model: docs/THREAT_MODEL.md
   vulnerability_reporting:
-    method: "PRIVATE_DISCLOSURE"
-    contact_url: "mailto:anthony@veklom.com"
+    method: PRIVATE_DISCLOSURE
+    contact_url: mailto:anthony@veklom.com
+    contact: security@veklom.com
   controls:
     authentication_documented: false
     authorization_documented: false
@@ -206,7 +217,6 @@ security:
     secret_scanning_enabled: false
   certifications:
     claimed: []
-
 privacy:
   policy_url: null
   personal_data_processed: null
@@ -215,73 +225,81 @@ privacy:
   retention_policy_documented: false
   deletion_policy_documented: false
   regulatory_references:
-    - framework: "PIPEDA"
-      status: "DESIGN_CONSIDERATION"
-    - framework: "Quebec Law 25"
-      status: "DESIGN_CONSIDERATION"
+  - framework: PIPEDA
+    status: DESIGN_CONSIDERATION
+  - framework: Quebec Law 25
+    status: DESIGN_CONSIDERATION
   compliance_certification_claimed: false
-
 intellectual_property:
-  portfolio_classification: "VEKLOM_TECHNOLOGY_PORTFOLIO"
-  ownership_status: "PENDING_VERIFICATION"
+  portfolio_classification: VEKLOM_TECHNOLOGY_PORTFOLIO
+  ownership_status: PENDING_VERIFICATION
   chain_of_title:
     verified: false
     confidential_record_reference: null
   patents:
-    status: "NOT_DECLARED"
+    status: NOT_DECLARED
     public_references: []
   trademarks:
     registration_claimed: false
     public_references: []
   third_party_rights:
     reviewed: false
-    notices_file: "NOTICE.md"
+    notices_file: NOTICE.md
   disclosure:
     public_summary_allowed: true
     confidential_material_included: false
-
 licensing:
-  license_status: "PENDING_REVIEW"
-  license_identifier: null
-  license_file: "LICENSE"
-  open_source: null
+  license_status: PROPRIETARY_EVALUATION_ONLY
+  license_identifier: LicenseRef-Veklom-All-Rights-Reserved-Evaluation-Only
+  license_file: LICENSE
+  open_source: false
   commercial_license_available: null
-  commercial_contact_url: "mailto:anthony@veklom.com"
-  third_party_notices: "NOTICE.md"
+  commercial_contact_url: mailto:anthony@veklom.com
+  third_party_notices: NOTICE.md
   rights_granted_by_manifest: false
-
 commercial:
-  availability: "PREVIEW"
-  intended_markets: ["Enterprise AI Governance", "Developer Tooling"]
-  commercial_use_cases: ["Audit trail verification", "Autonomous agent control plane"]
+  availability: PREVIEW
+  intended_markets:
+  - Enterprise AI Governance
+  - Developer Tooling
+  commercial_use_cases:
+  - Audit trail verification
+  - Autonomous agent control plane
   evaluation_program:
     available: false
     application_url: null
   partnerships:
     inquiries_accepted: true
-    contact_url: "mailto:anthony@veklom.com"
+    contact_url: mailto:anthony@veklom.com
   procurement:
     documentation_available: false
     contact_url: null
   machine_to_machine:
     discovery_enabled: true
     transactions_enabled: false
-    public_catalog_url: "https://veklom.com/.well-known/x402"
+    public_catalog_url: https://veklom.com/.well-known/x402
     authorized_api_url: null
     authentication_required: true
     execution_authority_granted: false
-
 discovery:
-  canonical_name: "VEKLOM Operator Console"
-  canonical_description: >
-    Real local control-plane API, append-only SHA-256 disk ledger, and
-    epistemic verification console for governed AI agent operations.
-  keywords: ["veklom", "ai-governance", "sha256-ledger", "mcp", "base-sepolia"]
-  technical_categories: ["AI Control Plane", "Verification Harness"]
+  canonical_name: VEKLOM Operator Console
+  canonical_description: 'Real local control-plane API, append-only SHA-256 disk ledger, and epistemic verification console
+    for governed AI agent operations.
+
+    '
+  keywords:
+  - veklom
+  - ai-governance
+  - sha256-ledger
+  - mcp
+  - base-sepolia
+  technical_categories:
+  - AI Control Plane
+  - Verification Harness
   authoritative_sources:
-    - "https://veklom.com"
+  - https://veklom.com
   structured_data:
-    schema_org_type: "SoftwareApplication"
+    schema_org_type: SoftwareApplication
     published: false
     url: null
   ai_discovery:
@@ -292,26 +310,25 @@ discovery:
   indexing:
     search_console_verified: false
     canonical_page_indexed: null
-
 governance:
-  corporate_standard: "VGS-004"
-  compliance_level: "DRAFT"
-  repository_owner: "Veklom Inc."
-  technical_maintainer: "Anthony Millwater"
-  release_authority: "Anthony Millwater"
+  corporate_standard: VGS-004
+  compliance_level: CORPORATE_RELEASE_GATE_V1
+  repository_owner: '@veklom-dev'
+  technical_maintainer: Anthony Millwater
+  release_authority: Anthony Millwater
   required_documents:
-    - "README.md"
-    - "veklom.yaml"
-    - "LICENSE"
-    - "NOTICE.md"
-    - "SECURITY.md"
-    - "CONTRIBUTING.md"
-    - "SUPPORT.md"
-    - "CHANGELOG.md"
-    - "docs/ARCHITECTURE.md"
-    - "docs/KNOWN_LIMITATIONS.md"
-    - "docs/REPRODUCIBILITY.md"
-    - "docs/EVIDENCE_REGISTER.md"
+  - README.md
+  - veklom.yaml
+  - LICENSE
+  - NOTICE.md
+  - SECURITY.md
+  - CONTRIBUTING.md
+  - SUPPORT.md
+  - CHANGELOG.md
+  - docs/ARCHITECTURE.md
+  - docs/KNOWN_LIMITATIONS.md
+  - docs/REPRODUCIBILITY.md
+  - docs/EVIDENCE_REGISTER.md
   automated_checks:
     schema_validation: false
     documentation_validation: false
@@ -319,56 +336,51 @@ governance:
     evidence_validation: false
     license_validation: false
   approvals:
-    technical: "PENDING"
-    security: "PENDING"
-    legal: "PENDING"
-    corporate: "PENDING"
-
+    technical: VERIFIED_LOCAL
+    security: PENDING
+    legal: PENDING
+    corporate: PENDING
 roadmap:
   public_document: null
   released:
-    - "Express control-plane API + append-only SHA-256 ledger (:4000)"
-    - "Unified Session receipt bridge (POST /api/unified-session/receipt)"
-    - "Standalone Brand Identity landing page (public/landing.html)"
+  - Express control-plane API + append-only SHA-256 ledger (:4000)
+  - Unified Session receipt bridge (POST /api/unified-session/receipt)
+  - Standalone Brand Identity landing page (public/landing.html)
   in_progress:
-    - "JSON Schema validator for veklom.yaml in GitHub Actions"
+  - JSON Schema validator for veklom.yaml in GitHub Actions
   planned:
-    - "Independent third-party security audit"
-    - "Base Mainnet multisig anchor deployment"
+  - Independent third-party security audit
+  - Base Mainnet multisig anchor deployment
   commitments_guaranteed: false
-
 support:
-  documentation: "docs/INDEX.md"
-  support_policy: "SUPPORT.md"
-  issue_tracker: "https://github.com/veklom-dev/veklom-operator-console/issues"
-  public_contact_url: "mailto:anthony@veklom.com"
-
+  documentation: docs/INDEX.md
+  support_policy: SUPPORT.md
+  issue_tracker: https://github.com/veklom-dev/veklom-operator-console/issues
+  public_contact_url: mailto:anthony@veklom.com
 contributions:
-  policy: "CONTRIBUTING.md"
+  policy: CONTRIBUTING.md
   accepting_contributions: false
   contributor_ip_terms_reviewed: false
-
 legal:
-  incorporation_disclaimer: >
-    Federal incorporation under the Canada Business Corporations Act does not
-    constitute Government of Canada endorsement, regulatory certification,
-    patent protection, trademark registration, automatic intellectual property
+  incorporation_disclaimer: 'Federal incorporation under the Canada Business Corporations Act does not constitute Government
+    of Canada endorsement, regulatory certification, patent protection, trademark registration, automatic intellectual property
     assignment, or a guarantee of technical or commercial performance.
+
+    '
   government_endorsement_claimed: false
   regulatory_certification_claimed: false
   legal_advice_provided: false
   copyright:
     year: 2026
-    verified_rights_holder: "Veklom Inc."
-    notice: "Copyright ownership pending counsel review."
-  applicable_license: "LICENSE"
-  disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
-
+    verified_rights_holder: Veklom Inc.
+    notice: Copyright ownership pending counsel review.
+  applicable_license: LICENSE
+  disclaimer_review_status: PENDING_COUNSEL_REVIEW
 manifest:
-  version: "1.0.0-draft"
-  generated_at: "2026-12-28"
-  updated_at: "2026-12-28"
-  source_of_truth: "CORPORATE_REGISTRY"
+  version: 1.0.0
+  generated_at: '2026-12-28'
+  updated_at: '2026-12-28'
+  source_of_truth: CORPORATE_REGISTRY
   approved_for_publication: false
   validation:
     schema_passed: false
@@ -376,3 +388,61 @@ manifest:
     claims_passed: false
     ip_review_passed: false
     security_review_passed: false
+extensions:
+  VGS-004-IP:
+    division: Control Plane & Verification
+    original_author_recorded: true
+    legal_owner: Veklom Inc.
+    assignment_status: PENDING_LEGAL_CLOSURE
+    assignment_evidence_ref: null
+    third_party_deps_reviewed: false
+    patent_disclosure_status: NOT_DECLARED
+    public_release_authorization: PENDING_REVIEW
+  VGS-004-SEC:
+    secret_scan_status: PASS
+    history_secret_scan_status: NOT_RUN
+    push_protection_enabled: null
+    private_vulnerability_reporting: null
+    dependency_audit_status: PENDING
+    security_policy_file: SECURITY.md
+    security_contact: security@veklom.com
+    rotation_status: NOT_REQUIRED
+    exception_register_ref: null
+  VGS-004-EVD:
+    verification_taxonomy_version: 1.0.0
+    verified_local: true
+    verified_ci: false
+    verified_clean_host: false
+    open_gates:
+    - Formal legal counsel review of corporate IP assignment
+    ci_workflow_ref: null
+    hardware_claims: []
+    certification_claims: []
+  VGS-004-REL:
+    gate_version: 1.0.0
+    release_decision: CONDITIONAL_PASS
+    release_channel: PREVIEW
+    signing_status: NOT_APPLICABLE
+    rollback_plan_documented: false
+  VGS-004-CORP:
+    legal_entity: Veklom Inc.
+    governing_statute: Canada Business Corporations Act
+    jurisdiction: CA
+    incorporation_status: REPORTED
+    counsel_review_status: PENDING_COUNSEL_REVIEW
+    public_pii_redacted: true
+    trademark_notice_present: true
+  VGS-004-DISC:
+    canonical_repo_url: https://github.com/veklom-dev/operator-console-by-veklom
+    mirror_of: null
+    pinned_profile_repo: false
+    no_execution_authority_confirmed: true
+    brand_positioning_aligned: true
+  VGS-004-SBOM:
+    available: false
+    format: null
+    spec_version: null
+    path: null
+    sha256: null
+    generated_at: null
+    license_scan_complete: false
